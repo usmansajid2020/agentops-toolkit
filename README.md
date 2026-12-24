@@ -78,6 +78,18 @@ score, and a cost-routing summary, and prints a single ship / no-ship
 verdict. The numbers are sample data illustrating the workflow, not
 measurements of a real agent.
 
+For CI jobs and dashboards, the same verdict is available as a
+machine-readable JSON envelope instead of text to scrape:
+
+```bash
+python3 examples/pipeline_demo.py --format json
+python3 examples/pipeline_demo.py --format json --output report.json
+```
+
+The envelope carries the verdict, the stages blocking it, and each
+stage's metrics and gate thresholds. See
+[docs/report-format.md](docs/report-format.md) for the schema.
+
 ## Scope and limitations
 
 - This hub contains no agent framework and no shared library code; the
@@ -93,6 +105,8 @@ measurements of a real agent.
 
 - [Overview and architecture](docs/overview.md) — how the stages connect
   and where each tool's responsibility ends.
+- [Report format](docs/report-format.md) — the shared JSON envelope for
+  pipeline verdicts.
 - [Roadmap](docs/roadmap.md) — what is planned across the toolkit.
 
 ## Contributing
