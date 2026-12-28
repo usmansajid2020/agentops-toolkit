@@ -8,8 +8,10 @@ tool repositories; this page tracks the whole.
   demo emits envelope schema 1.0 (see
   [report-format.md](report-format.md)); the individual tools adopting
   it natively is the remaining step.
-- **Combined CI example** — a documented pipeline that runs all three
-  gates on a pull request and posts a single summary.
+- **Combined CI example** — the unified CLI (`agentops run`, see
+  [unified-cli.md](unified-cli.md)) runs all three gates in one command
+  with a single verdict; a worked pull-request workflow example posting
+  that summary is the remaining step.
 - **Real provider adapters** for cost routing beyond the demo providers,
   with pricing kept in configuration rather than code.
 - **More chaos scenarios** — partial tool outages, stale cache responses,
