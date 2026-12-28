@@ -66,6 +66,23 @@ python3 -m llm_cost_autopilot demo
 python3 -m llm_cost_autopilot eval          # routed vs always-premium quality guard
 ```
 
+## One command for all three gates
+
+The unified CLI in this repository runs the three stages as one pipeline
+and prints a single ship / no-ship verdict (exit 0/1 for CI, 2 when the
+run itself could not be performed):
+
+```bash
+PYTHONPATH=src python3 -m agentops_toolkit demo   # sample stages, nothing to clone
+pip install . && agentops run                     # real tools, cloned next to this repo
+agentops run --config examples/agentops.json --format json --output report.json
+```
+
+Stage commands, working directories, timeouts and report files are
+configurable per stage, extra gates can join the same verdict, and
+`--only`/`--skip` select stages. See
+[docs/unified-cli.md](docs/unified-cli.md).
+
 To see the three stages as one pipeline with sample data, run the demo in
 this repository:
 
@@ -92,8 +109,10 @@ stage's metrics and gate thresholds. See
 
 ## Scope and limitations
 
-- This hub contains no agent framework and no shared library code; the
-  three tools are deliberately independent so each can be adopted alone.
+- This hub contains no agent framework; its only code is the unified CLI
+  runner and the pipeline demo. The three tools are deliberately
+  independent so each can be adopted alone, and the CLI trusts each
+  stage's exit code rather than re-scoring anything.
 - The tools target the operational layer (evaluation, resilience, cost),
   not model training, prompt authoring, or orchestration.
 - Demo providers and sample data are deterministic simulations. Savings,
@@ -105,6 +124,8 @@ stage's metrics and gate thresholds. See
 
 - [Overview and architecture](docs/overview.md) — how the stages connect
   and where each tool's responsibility ends.
+- [Unified CLI](docs/unified-cli.md) — run all three gates in one
+  command, configuration and exit codes.
 - [Report format](docs/report-format.md) — the shared JSON envelope for
   pipeline verdicts.
 - [Roadmap](docs/roadmap.md) — what is planned across the toolkit.

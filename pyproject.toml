@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentops-toolkit"
+version = "0.2.0"
+description = "Unified CLI for the AgentOps toolkit: evaluation, chaos testing and LLM cost gates in one pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+agentops = "agentops_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
